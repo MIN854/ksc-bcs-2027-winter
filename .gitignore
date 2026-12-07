@@ -1,0 +1,39 @@
+# =========================================================
+# GitHub Pages 배포용 .gitignore
+# - 사이트에 실제로 쓰이지 않거나, 용량이 큰 준비 중 파일은 제외합니다.
+# =========================================================
+
+# OS / 에디터 임시 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.temp
+*~
+.vscode/
+.idea/
+
+# 로컬 환경 변수 / 비밀 정보 (혹시 생길 경우)
+.env
+.env.*
+*.pem
+credentials.*
+secrets.*
+
+# 초록집: 현재 Coming Soon 처리 중이므로 대용량 PDF는 저장소에 올리지 않음
+# 확정본을 올릴 때:
+#   1) 아래 한 줄을 삭제하거나 주석 처리
+#   2) assets/abstract-book.pdf 파일을 넣기
+#   3) js/main.js 의 ABSTRACT_BOOK_READY 를 true 로 변경
+assets/abstract-book.pdf
+
+# 사이트에서 사용하지 않는 참조/원본 이미지 (용량 절약)
+assets/booth-ref.png
+assets/poster-info.png
+assets/poster-main.jpg
+assets/poster-official.png
+
+# 로컬 미리보기/캐시
+.cache/
+dist/
+node_modules/

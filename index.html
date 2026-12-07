@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="2027년 대한심장학회 기초과학연구회 동계심포지엄 — 2027년 1월 16일(토), 마곡 대웅제약연구소 베어홀" />
+  <title>2027년 대한심장학회 기초과학연구회 동계심포지엄</title>
+  <!-- 폰트: 학술적 인상 + 한글 가독성 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- ============================================
+       상단 내비게이션 순서 (고정):
+       홈 → 일시 → 장소 → 프로그램 → 등록 → 평점 → 오시는길 → Venue & Floor Plan → 초록집 → 사전등록
+       ============================================ -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="logo" href="#home" aria-label="홈으로 이동">
+        <span class="logo-org">대한심장학회 기초과학연구회</span>
+        <span class="logo-event">2027 동계심포지엄</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="#home">홈</a>
+        <a href="#date-info">일시</a>
+        <a href="#place-info">장소</a>
+        <a href="#program">프로그램</a>
+        <a href="#registration">등록</a>
+        <a href="#credits">평점</a>
+        <a href="#venue">오시는길</a>
+        <a href="#floor-plan">Venue &amp; Floor Plan</a>
+        <a href="#abstract">초록집</a>
+        <!-- 사전등록: 외부 폼 링크 (필요 시 URL만 수정) -->
+        <a class="nav-cta" href="https://naver.me/FwGDKnNC" target="_blank" rel="noopener noreferrer">사전등록</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================
+         1. 히어로 / 타이틀
+         - 상단은 어두운 단색 대비 영역(제목 가독성)
+         - 물결 그래픽은 하단(.hero-wave)에만 배치
+         - 제목 아래: 일시·장소 표시 (사전등록 마감일 문구는 사용하지 않음)
+         ============================================ -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <!-- 물결 그래픽: 제목 뒤가 아니라 히어로 하단 장식 -->
+      <div class="hero-wave" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-title-panel">
+          <p class="hero-brand">대한심장학회&nbsp;&nbsp;기초과학연구회</p>
+          <!-- 메인 제목: 한 줄 + 고대비 -->
+          <h1 class="hero-title">2027년 대한심장학회 기초과학연구회 동계심포지엄</h1>
+
+          <!-- 제목 아래 일시·장소 (본문 표기와 동일) -->
+          <ul class="hero-meta">
+            <li>
+              <span class="meta-label">일시</span>
+              <span class="meta-value">2027년 1월 16일 (토)</span>
+            </li>
+            <li>
+              <span class="meta-label">장소</span>
+              <span class="meta-value">마곡 대웅제약연구소 지하 1층 베어홀</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://naver.me/FwGDKnNC" target="_blank" rel="noopener noreferrer">사전등록 하기</a>
+          <a class="btn btn-ghost" href="#program">프로그램 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         일시 / 장소 (#date-info, #place-info)
+         - 내비 '일시' · '장소' 클릭 시 각 카드로 이동
+         ============================================ -->
+    <section class="event-info" id="event-info">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Date &amp; Venue</p>
+          <h2>일시 및 장소</h2>
+          <p class="section-desc">심포지엄 개최 일정과 행사장 안내입니다.</p>
+        </div>
+
+        <div class="event-info-grid">
+          <article class="event-info-card" id="date-info">
+            <p class="event-info-label">일시</p>
+            <h3>2027년 1월 16일 (토)</h3>
+            <p>오전 10:00 – 오후 5:35</p>
+            <p class="note">세부 일정은 <a href="#program">프로그램</a>을 확인해 주세요.</p>
+          </article>
+
+          <article class="event-info-card" id="place-info">
+            <p class="event-info-label">장소</p>
+            <h3>마곡 대웅제약연구소 지하 1층 베어홀</h3>
+            <p>서울특별시 강서구 마곡중앙로 192</p>
+            <p class="note">
+              찾아오시는 길 상세 안내 <a href="#venue">오시는길</a> ·
+              주차 가능
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         2. 프로그램
+         ============================================ -->
+    <section class="program" id="program">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Program</p>
+          <h2>프로그램</h2>
+          <p class="section-desc">2027년 1월 16일 (토) · 마곡 대웅제약연구소 베어홀</p>
+        </div>
+
+        <div class="program-block">
+          <div class="program-block-head">
+            <time datetime="10:00">10:00–10:05</time>
+            <h3>Opening Remarks</h3>
+          </div>
+          <p class="chair">기초과학연구회 회장 박훈준</p>
+        </div>
+
+        <div class="program-block session">
+          <div class="program-block-head">
+            <time datetime="10:05">10:05–11:20</time>
+            <div>
+              <span class="session-tag">Session I</span>
+              <h3>기초과학연구회 표준 프로토콜 &amp; 기초실험서 연계 세션</h3>
+            </div>
+          </div>
+          <div class="roles">
+            <p><strong>Discussant</strong> 권유욱 (서울대)</p>
+            <p><strong>Panel</strong> 정세용 (연세의대), 조성우 (일산백병원), 김다래 (서울삼성병원), 최효인 (강북삼성병원), 김용숙 (전남대)</p>
+          </div>
+          <ul class="talk-list">
+            <li class="talk-row">
+              <time>10:05–10:25</time>
+              <div class="talk-body">
+                <p class="talk-title">1. 믿을 수 있는 qPCR 데이터 만들기: 심장 조직 RNA 추출에서 정량 분석까지</p>
+                <p class="talk-speaker">신민욱 (숙명여대)</p>
+              </div>
+            </li>
+            <li class="talk-row">
+              <time>10:25–10:45</time>
+              <div class="talk-body">
+                <p class="talk-title">2. Vessel-on-a-Chip의 기초 : 3D 기능성 혈관 제작에서 질환 모델링·약물 스크리닝까지</p>
+                <p class="talk-speaker">이소민 (경희대)</p>
+              </div>
+            </li>
+            <li class="talk-row">
+              <time>10:45–11:05</time>
+              <div class="talk-body">
+                <p class="talk-title">3. 유전자 교정 기술의 현재와 미래: Towards large-scale genome editing</p>
+                <p class="talk-speaker">배상수 (서울대)</p>
+              </div>
+            </li>
+            <li class="talk-row">
+              <time>11:05–11:20</time>
+              <div class="talk-body">
+                <p class="talk-title">질의응답 및 토의</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Lunch: 실습교육부스 방문 안내 -->
+        <div class="program-block break-block">
+          <div class="program-block-head">
+            <time datetime="11:20">11:20–12:50</time>
+            <div>
+              <h3>Lunch</h3>
+              <p class="break-note">이 시간에는 <a href="#booth">실습교육부스</a> 방문을 권장합니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-block session">
+          <div class="program-block-head">
+            <time datetime="12:50">12:50–13:50</time>
+            <div>
+              <span class="session-tag">Plenary Session</span>
+              <h3>Inspiring Session: 기초연구, 나의 커리어를 바꾸다</h3>
+            </div>
+          </div>
+          <div class="roles">
+            <p><strong>Discussant</strong> 한진 (인제의대)</p>
+            <p><strong>Panel</strong> 김의순 (서울성모병원), 박훈준 (의정부성모병원), 이만렬 (건국대), 김형규 (인제의대)</p>
+          </div>
+          <ul class="talk-list">
+            <li class="talk-row">
+              <time>12:50–13:10</time>
+              <div class="talk-body">
+                <p class="talk-title">1. 임상의에서 혁신 신약/바이오 스타트업 CEO로의 여정</p>
+                <p class="talk-speaker">주지현 (가톨릭대)</p>
+              </div>
+            </li>
+            <li class="talk-row">
+              <time>13:10–13:30</time>
+              <div class="talk-body">
+                <p class="talk-title">2. 염증인자인 리지스틴의 작용기전분석과 그 차단 항체 치료제 개발</p>
+                <p class="talk-speaker">김효수 (서울대)</p>
+              </div>
+            </li>
+            <li class="talk-row">
+              <time>13:30–13:50</time>
+              <div class="talk-body">
+                <p class="talk-title">질의응답 및 토의</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="program-block session">
+          <div class="program-block-head">
+            <time datetime="13:50">13:50–15:05</time>
+            <div>
+              <span class="session-tag">Session II</span>
+              <h3>기초와 임상을 잇는 심혈관 연구</h3>
+            </div>
+          </div>
+          <div class="roles">
+            <p><strong>Discussant</strong> 양한모 (서울대)</p>
+            <p><strong>Panel</strong> 김경희 (인천세종병원), 정미향 (서울성모병원), 이소아 (성균관대), 주형준 (고대안암병원)</p>
+          </div>
+          <ul class="talk-list">
+            <li class="talk-row">
+              <time>13:50–14:10</time>
+              <div class="talk-body">
+                <p class="talk-title">1. 심장 생리학 — 전기 신호부터 수축과 순환까지</p>
+                <p class="talk-speaker">김성준 (서울대)</p>
+              </div>
+            </li>
+            <li class="talk-row">
+              <time>14:10–14:30</time>
+              <div class="talk-body">
+                <p class="talk-title">2. 심장 약리학 — 심장을 조율하는 약물의 작용 원리</p>
+                <p class="talk-speaker">국현 (전남대)</p>
+              </div>
+            </li>
+            <li class="talk-row">
+              <time>14:30–14:50</time>
+              <div class="talk-body">
+                <p class="talk-title">3. 심장 병리학 — 심장이 병드는 과정: 세포에서 장기까지</p>
+                <p class="talk-speaker">서정욱 (서울대)</p>
+              </div>
+            </li>
+            <li class="talk-row">
+              <time>14:50–15:05</time>
+              <div class="talk-body">
+                <p class="talk-title">질의응답 및 토의</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coffee Break: 실습교육부스 방문 안내 -->
+        <div class="program-block break-block">
+          <div class="program-block-head">
+            <time datetime="15:05">15:05–15:40</time>
+            <div>
+              <h3>Coffee Break 및 단체 사진 촬영</h3>
+              <p class="break-note">이 시간에는 <a href="#booth">실습교육부스</a> 방문을 권장합니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Session: 노트북 실습 강조 -->
+        <div class="program-block session tech-session">
+          <div class="program-block-head">
+            <time datetime="15:40">15:40–17:15</time>
+            <div>
+              <span class="session-tag">Tech Session</span>
+              <h3>차세대 심혈관 최신 기술: 생물정보학 교육</h3>
+            </div>
+          </div>
+
+          <!-- 노트북 지참 강조 배너 -->
+          <aside class="tech-laptop-banner" aria-label="노트북 실습 안내">
+            <div class="tech-laptop-visual">
+              <img src="./assets/laptop-tech.jpg" alt="실습용 노트북 이미지" />
+            </div>
+            <div class="tech-laptop-copy">
+              <p class="tech-laptop-label">Hands-on Learning</p>
+              <p class="tech-laptop-title">개인 노트북 지참 시<br />직접 실습하면서 교육받을 수 있습니다</p>
+              <p class="tech-laptop-note">노트북을 가져오시면 Tech Session 실습에 바로 참여하실 수 있습니다.</p>
+            </div>
+          </aside>
+
+          <div class="roles">
+            <p><strong>Discussant</strong> 나지훈 (충북대)</p>
+            <p><strong>Panel</strong> 이수용 (부산대), 안효석 (의정부성모병원), 유하영 (고대안암병원), 김미정 (인천성모병원)</p>
+          </div>
+          <ul class="talk-list">
+            <li class="talk-row">
+              <time>15:40–16:20</time>
+              <div class="talk-body">
+                <p class="talk-title">1. 공공 오믹스 데이터 분석법 및 연구 전략</p>
+                <p class="talk-speaker">김재관 (풀스오믹스)</p>
+              </div>
+            </li>
+            <li class="talk-row">
+              <time>16:20–17:00</time>
+              <div class="talk-body">
+                <p class="talk-title">2. AI 기반 단백질 3D 구조 및 단백질-리간드 상호작용(interaction) 분석</p>
+                <p class="talk-speaker">조효제 (충북대)</p>
+              </div>
+            </li>
+            <li class="talk-row">
+              <time>17:00–17:15</time>
+              <div class="talk-body">
+                <p class="talk-title">질의응답 및 토의</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="program-block">
+          <div class="program-block-head">
+            <time datetime="17:15">17:15–17:35</time>
+            <h3>Closing Remarks and Lucky Draw</h3>
+          </div>
+          <p class="chair">기초과학연구회 회장 박훈준</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         실습교육부스 (참조 디자인 반영)
+         - CORNING: 파이펫 기초
+         - NANOSCOPE SYSTEMS: Confocal 현미경
+         - Beckman: FACS
+         ============================================ -->
+    <section class="booth-section" id="booth">
+      <div class="container">
+        <div class="booth-panel">
+          <div class="booth-badge">실습교육부스</div>
+
+          <div class="booth-headline-box">
+            <h2>논문에서 알려주지 않은 실험실 기본기</h2>
+            <p class="booth-topics">파이펫 과 Confocal 현미경, FACS</p>
+            <ul class="booth-slogans">
+              <li>논문에서 알려주지 않은 기초실험</li>
+              <li>나만 몰랐던 실험기본기</li>
+              <li>실험 성공을 위한 기본기</li>
+            </ul>
+            <p class="booth-visit-hint">
+              <strong>Lunch</strong> · <strong>Coffee Break</strong> 시간에 방문해 주세요.
+            </p>
+          </div>
+
+          <div class="booth-cards">
+            <article class="booth-card">
+              <div class="booth-card-media">
+                <img src="./assets/booth-pipette.jpg" alt="파이펫 기초 실습" />
+              </div>
+              <div class="booth-card-body">
+                <p class="booth-sponsor">CORNING</p>
+                <h3>파이펫 기초실험</h3>
+                <p>실험 성공을 위한 파이펫팅 기본기</p>
+              </div>
+            </article>
+
+            <article class="booth-card">
+              <div class="booth-card-media">
+                <img src="./assets/booth-confocal.jpg" alt="Confocal 현미경 교육부스" />
+              </div>
+              <div class="booth-card-body">
+                <p class="booth-sponsor">NANOSCOPE SYSTEMS</p>
+                <h3>Confocal 현미경</h3>
+                <p>동계 교육 심포지엄 Confocal 교육부스</p>
+              </div>
+            </article>
+
+            <article class="booth-card">
+              <div class="booth-card-media">
+                <img src="./assets/booth-facs.jpg" alt="FACS 교육부스" />
+              </div>
+              <div class="booth-card-body">
+                <p class="booth-sponsor">Beckman</p>
+                <h3>FACS</h3>
+                <p>유세포분석(FACS) 기초 체험 부스</p>
+              </div>
+            </article>
+          </div>
+
+          <p class="booth-footnote">
+            세부 운영 시간표 및 부스 위치 안내
+            <span class="badge coming-soon">Coming Soon</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         등록 안내 (#registration)
+         ============================================ -->
+    <section class="info-section" id="registration">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Registration</p>
+          <h2>등록</h2>
+          <p class="section-desc">사전등록 및 등록비 안내입니다.</p>
+        </div>
+
+        <article class="info-card info-card-wide">
+          <h3>등록비 안내</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>등록비</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>교수, 전문의, 전임의, 개원의, 봉직의, Ph.D</td>
+                <td class="price">50,000원</td>
+              </tr>
+              <tr>
+                <td>전공의, 군의관/공보의, 연구원, 간호사, 영양사, 약사, 대학원생, 기타</td>
+                <td class="price">30,000원</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul class="info-notes">
+            <li>계좌번호: <strong>국민은행 827901-04-130011</strong> (예금주: 대한심장학회)</li>
+            <li>등록비는 <strong>계좌이체만</strong> 가능하며, 카드 결제는 불가합니다.</li>
+            <li>입금 시 반드시 <strong>등록자 성함</strong>으로 입금해 주세요.</li>
+            <li>사전등록 마감: <strong>2026년 12월 15일</strong></li>
+            <li>현장등록·영수증 세부 절차 <span class="badge coming-soon">Coming Soon</span></li>
+          </ul>
+          <a class="btn btn-primary" href="https://naver.me/FwGDKnNC" target="_blank" rel="noopener noreferrer">사전등록 하기</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================
+         평점 안내 (#credits)
+         ============================================ -->
+    <section class="info-section info-section-alt" id="credits">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Credits</p>
+          <h2>평점</h2>
+          <p class="section-desc">대한의사협회 및 대한내과학회 분과전문의 연수교육 안내입니다.</p>
+        </div>
+
+        <article class="info-card info-card-wide">
+          <h3>평점 안내</h3>
+          <p class="credit-summary">대한의사협회 평점 <strong>4점</strong> · 대한내과학회 분과전문의 연수교육 <strong>4점</strong></p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>체류 시간</th>
+                <th>평점</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1시간 이상 ~ 2시간 미만</td><td>1점</td></tr>
+              <tr><td>2시간 이상 ~ 3시간 미만</td><td>2점</td></tr>
+              <tr><td>3시간 이상 ~ 4시간 미만</td><td>3점</td></tr>
+              <tr><td>4시간 이상</td><td>4점</td></tr>
+            </tbody>
+          </table>
+          <p class="note" style="margin-top:1rem;">평점 인정 세부 유의사항 <span class="badge coming-soon">Coming Soon</span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================
+         오시는 길 (숙박/호텔 안내 없음)
+         ============================================ -->
+    <section class="venue" id="venue">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Directions</p>
+          <h2>오시는 길</h2>
+          <p class="section-desc">마곡 대웅제약연구소 지하 1층 베어홀</p>
+        </div>
+
+        <div class="venue-layout">
+          <div class="venue-info">
+            <dl class="venue-dl">
+              <div>
+                <dt>행사장</dt>
+                <dd>대웅 마곡연구소 지하 1층 베어홀</dd>
+              </div>
+              <div>
+                <dt>주소</dt>
+                <dd>서울특별시 강서구 마곡중앙로 192</dd>
+              </div>
+              <div>
+                <dt>일시</dt>
+                <dd>2027년 1월 16일 (토) 10:00–17:35</dd>
+              </div>
+              <div>
+                <dt>대중교통</dt>
+                <dd>지하철 5호선·공항철도·9호선 마곡나루역 인근</dd>
+              </div>
+              <div>
+                <dt>주차</dt>
+                <dd>주차 가능</dd>
+              </div>
+            </dl>
+            <div class="venue-links">
+              <a class="btn btn-ghost" href="https://map.naver.com/v5/search/서울특별시%20강서구%20마곡중앙로%20192" target="_blank" rel="noopener noreferrer">네이버 지도</a>
+              <a class="btn btn-ghost" href="https://map.kakao.com/?q=서울특별시%20강서구%20마곡중앙로%20192" target="_blank" rel="noopener noreferrer">카카오맵</a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=서울특별시+강서구+마곡중앙로+192+대웅마곡연구소" target="_blank" rel="noopener noreferrer">Google Maps</a>
+            </div>
+          </div>
+          <div class="venue-map">
+            <iframe
+              title="대웅 마곡연구소 지도"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%A7%88%EA%B3%A1%EC%A4%91%EC%95%99%EB%A1%9C%20192%20%EB%8C%80%EC%9B%85%EB%A7%88%EA%B3%A1%EC%97%B0%EA%B5%AC%EC%86%8C&amp;z=16&amp;output=embed"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         Venue & Floor Plan (#floor-plan)
+         - Floor Plan 이미지: ./assets/floor-plan.png 또는 ./assets/floor-plan.jpg
+         - Booth Layout 이미지: ./assets/booth-layout.png 또는 ./assets/booth-layout.jpg
+         - 파일이 없으면 Coming Soon, 있으면 자동 표시 + 클릭 시 확대
+         ============================================ -->
+    <section class="floorplan-section" id="floor-plan">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Venue &amp; Floor Plan</p>
+          <h2>Venue &amp; Floor Plan</h2>
+          <p class="section-desc">행사장 안내도와 부스배치도를 확인하세요.</p>
+        </div>
+
+        <!-- 탭: Floor Plan / Booth Layout 전환 -->
+        <div class="plan-tabs" role="tablist" aria-label="Venue &amp; Floor Plan 보기 전환">
+          <button type="button" class="plan-tab is-active" role="tab" id="tab-floor" aria-selected="true" aria-controls="panel-floor" data-plan-tab="floor">
+            Floor Plan
+            <span class="plan-tab-sub">행사장 안내도</span>
+          </button>
+          <button type="button" class="plan-tab" role="tab" id="tab-booth" aria-selected="false" aria-controls="panel-booth" data-plan-tab="booth">
+            Booth Layout
+            <span class="plan-tab-sub">부스배치도</span>
+          </button>
+        </div>
+
+        <div class="plan-panels">
+          <!-- 1) Floor Plan (행사장 안내도) -->
+          <div class="plan-panel is-active" role="tabpanel" id="panel-floor" aria-labelledby="tab-floor" data-plan-panel="floor">
+            <article class="plan-card">
+              <div class="plan-card-head">
+                <h3>Floor Plan <span>· 행사장 안내도</span></h3>
+                <p>대웅 마곡연구소 지하 1층 베어홀 구조 안내</p>
+              </div>
+              <div class="plan-media" data-plan-media="floor">
+                <!--
+                  [이미지 교체 방법]
+                  1) assets 폴더에 floor-plan.png 또는 floor-plan.jpg 파일을 넣으세요.
+                  2) 새로고침하면 자동으로 표시됩니다. (없으면 Coming Soon)
+                -->
+                <div class="plan-coming-soon" data-plan-empty>
+                  <span class="badge coming-soon">Coming Soon</span>
+                  <p>행사장 안내도 이미지가 준비되면 이 곳에 표시됩니다.</p>
+                  <p class="file-hint">예상 경로: <code>./assets/floor-plan.png</code> 또는 <code>./assets/floor-plan.jpg</code></p>
+                </div>
+                <button type="button" class="plan-image-btn" data-plan-zoom hidden aria-label="Floor Plan 크게 보기">
+                  <img src="" alt="Floor Plan — 행사장 안내도" data-plan-img />
+                  <span class="plan-zoom-hint">클릭하여 크게 보기</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 2) Booth Layout (부스배치도) -->
+          <div class="plan-panel" role="tabpanel" id="panel-booth" aria-labelledby="tab-booth" data-plan-panel="booth" hidden>
+            <article class="plan-card">
+              <div class="plan-card-head">
+                <h3>Booth Layout <span>· 부스배치도</span></h3>
+                <p>실습교육부스 및 전시 부스 배치 안내</p>
+              </div>
+              <div class="plan-media" data-plan-media="booth">
+                <!--
+                  [이미지 교체 방법]
+                  1) assets 폴더에 booth-layout.png 또는 booth-layout.jpg 파일을 넣으세요.
+                  2) 새로고침하면 자동으로 표시됩니다. (없으면 Coming Soon)
+                -->
+                <div class="plan-coming-soon" data-plan-empty>
+                  <span class="badge coming-soon">Coming Soon</span>
+                  <p>부스배치도 이미지가 준비되면 이 곳에 표시됩니다.</p>
+                  <p class="file-hint">예상 경로: <code>./assets/booth-layout.png</code> 또는 <code>./assets/booth-layout.jpg</code></p>
+                </div>
+                <button type="button" class="plan-image-btn" data-plan-zoom hidden aria-label="Booth Layout 크게 보기">
+                  <img src="" alt="Booth Layout — 부스배치도" data-plan-img />
+                  <span class="plan-zoom-hint">클릭하여 크게 보기</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 두 영역을 카드로도 한눈에 볼 수 있는 요약 (모바일/데스크톱 공통) -->
+        <div class="plan-overview" aria-label="Floor Plan과 Booth Layout 요약">
+          <button type="button" class="plan-overview-card" data-plan-jump="floor">
+            <span class="plan-overview-label">Floor Plan</span>
+            <strong>행사장 안내도</strong>
+            <span class="badge coming-soon" data-plan-status="floor">Coming Soon</span>
+          </button>
+          <button type="button" class="plan-overview-card" data-plan-jump="booth">
+            <span class="plan-overview-label">Booth Layout</span>
+            <strong>부스배치도</strong>
+            <span class="badge coming-soon" data-plan-status="booth">Coming Soon</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 도면 확대 모달 -->
+    <div class="plan-modal" id="plan-modal" hidden>
+      <div class="plan-modal-backdrop" data-plan-modal-close></div>
+      <div class="plan-modal-dialog" role="dialog" aria-modal="true" aria-label="도면 크게 보기">
+        <button type="button" class="plan-modal-close" data-plan-modal-close aria-label="닫기">×</button>
+        <img src="" alt="" id="plan-modal-image" />
+        <a class="plan-modal-open" id="plan-modal-open" href="#" target="_blank" rel="noopener noreferrer">새 창에서 열기</a>
+      </div>
+    </div>
+
+    <!-- ============================================
+         초록집 (편집본 준비 중 → Coming Soon)
+         - 확정본 업로드 후 js/main.js 의 ABSTRACT_BOOK_READY 를 true
+         - 파일 경로: ./assets/abstract-book.pdf
+         ============================================ -->
+    <section class="abstract" id="abstract">
+      <div class="container abstract-panel">
+        <div class="abstract-copy">
+          <p class="eyebrow">Abstract Book</p>
+          <h2>초록집</h2>
+          <p class="section-desc">심포지엄 초록집(PDF) 메뉴입니다. 현재 편집본 준비 중이며, 추후 이 곳에 업로드될 예정입니다.</p>
+          <div id="abstract-actions" class="abstract-actions">
+            <button type="button" class="btn btn-primary" id="abstract-download" aria-describedby="abstract-coming-soon">
+              초록집 PDF 다운로드
+              <span class="badge coming-soon">Coming Soon</span>
+            </button>
+            <div class="coming-soon-box" id="abstract-coming-soon" role="status">
+              <span class="badge coming-soon">Coming Soon</span>
+              <p>초록집은 현재 편집본 준비 중입니다. 확정본이 업로드되면 이 버튼으로 다운로드하실 수 있습니다.</p>
+            </div>
+          </div>
+          <p class="file-hint">준비 완료 시 파일 위치: <code>./assets/abstract-book.pdf</code></p>
+        </div>
+        <aside class="abstract-aside" aria-label="자료 안내">
+          <h3>기타 자료</h3>
+          <ul class="resource-list">
+            <li>
+              <span>발표 슬라이드 모음</span>
+              <span class="badge coming-soon">Coming Soon</span>
+            </li>
+            <li>
+              <span>사진 갤러리</span>
+              <span class="badge coming-soon">Coming Soon</span>
+            </li>
+            <li>
+              <span>후원사 브로슈어</span>
+              <span class="badge coming-soon">Coming Soon</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 문의 -->
+    <section class="contact" id="contact">
+      <div class="container contact-panel">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>문의</h2>
+          <p>대한심장학회 기초과학연구회</p>
+        </div>
+        <ul class="contact-list">
+          <li><span>Tel</span> 010-5414-3579 / 031-820-3019</li>
+          <li><span>Fax</span> 031-847-8077</li>
+          <li><span>Email</span> <a href="mailto:bcs2020@daum.net">bcs2020@daum.net</a></li>
+          <li><span>주소</span> (우) 11765 경기도 의정부시 천보로 271</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2027 대한심장학회 기초과학연구회. All rights reserved.</p>
+      <a href="#home">맨 위로</a>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
