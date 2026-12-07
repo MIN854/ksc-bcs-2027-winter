@@ -141,7 +141,6 @@ function initFloorPlanSection() {
 function initPlanTabs(section) {
   const tabs = [...section.querySelectorAll("[data-plan-tab]")];
   const panels = [...section.querySelectorAll("[data-plan-panel]")];
-  const jumps = [...section.querySelectorAll("[data-plan-jump]")];
 
   const activate = (key) => {
     tabs.forEach((tab) => {
@@ -158,13 +157,6 @@ function initPlanTabs(section) {
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => activate(tab.dataset.planTab));
-  });
-
-  jumps.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activate(btn.dataset.planJump);
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
   });
 }
 
@@ -187,40 +179,39 @@ async function findFirstExistingImage(candidates) {
 
 async function setupPlanMedia(key, candidates, altText) {
   const media = document.querySelector(`[data-plan-media="${key}"]`);
-  const status = document.querySelector(`[data-plan-status="${key}"]`);
   if (!media) return;
 
   const empty = media.querySelector("[data-plan-empty]");
-  const zoomBtn = media.querySelector("[data-plan-zoom]");
-  const img = media.querySelector("[data-plan-img]");
+  // 기존에 남아 있을 수 있는 빈 이미지 버튼은 제거
+  media.querySelectorAll("[data-plan-zoom]").forEach((el) => el.remove());
+
   const found = await findFirstExistingImage(candidates);
 
   if (!found) {
     if (empty) empty.hidden = false;
-    if (zoomBtn) zoomBtn.hidden = true;
-    if (status) {
-      status.textContent = "Coming Soon";
-      status.classList.add("coming-soon");
-      status.classList.remove("is-ready");
-    }
     return;
   }
 
+  // 이미지가 있을 때만 img 태그를 생성 (빈 src 노출 방지)
   if (empty) empty.hidden = true;
-  if (zoomBtn) zoomBtn.hidden = false;
-  if (img) {
-    img.src = found;
-    img.alt = altText;
-  }
-  if (status) {
-    status.textContent = "Ready";
-    status.classList.remove("coming-soon");
-    status.classList.add("is-ready");
-  }
 
-  if (zoomBtn) {
-    zoomBtn.addEventListener("click", () => openPlanModal(found, altText));
-  }
+  const zoomBtn = document.createElement("button");
+  zoomBtn.type = "button";
+  zoomBtn.className = "plan-image-btn";
+  zoomBtn.setAttribute("data-plan-zoom", "");
+  zoomBtn.setAttribute("aria-label", `${altText} 크게 보기`);
+
+  const img = document.createElement("img");
+  img.src = found;
+  img.alt = altText;
+
+  const hint = document.createElement("span");
+  hint.className = "plan-zoom-hint";
+  hint.textContent = "클릭하여 크게 보기";
+
+  zoomBtn.append(img, hint);
+  zoomBtn.addEventListener("click", () => openPlanModal(found, altText));
+  media.appendChild(zoomBtn);
 }
 
 function initPlanModal() {
@@ -242,6 +233,7 @@ function openPlanModal(src, altText) {
   const openLink = document.querySelector("#plan-modal-open");
   if (!modal || !image || !openLink) return;
 
+  image.hidden = false;
   image.src = src;
   image.alt = altText;
   openLink.href = src;
@@ -251,7 +243,13 @@ function openPlanModal(src, altText) {
 
 function closePlanModal() {
   const modal = document.querySelector("#plan-modal");
+  const image = document.querySelector("#plan-modal-image");
   if (!modal) return;
   modal.hidden = true;
+  if (image) {
+    image.removeAttribute("src");
+    image.hidden = true;
+    image.alt = "";
+  }
   document.body.style.overflow = "";
 }

@@ -34,7 +34,8 @@
         <a href="#registration">등록</a>
         <a href="#credits">평점</a>
         <a href="#venue">오시는길</a>
-        <a href="#floor-plan">Venue &amp; Floor Plan</a>
+        <!-- 내비는 짧게, 섹션 제목은 Venue & Floor Plan 유지 -->
+        <a href="#floor-plan" title="Venue &amp; Floor Plan">도면</a>
         <a href="#abstract">초록집</a>
         <!-- 사전등록: 외부 폼 링크 (필요 시 URL만 수정) -->
         <a class="nav-cta" href="https://naver.me/FwGDKnNC" target="_blank" rel="noopener noreferrer">사전등록</a>
@@ -122,10 +123,16 @@
          ============================================ -->
     <section class="program" id="program">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Program</p>
-          <h2>프로그램</h2>
-          <p class="section-desc">2027년 1월 16일 (토) · 마곡 대웅제약연구소 베어홀</p>
+        <div class="section-head program-head">
+          <div class="program-head-copy">
+            <p class="eyebrow">Program</p>
+            <h2>프로그램</h2>
+            <p class="section-desc">2027년 1월 16일 (토) · 마곡 대웅제약연구소 베어홀</p>
+          </div>
+          <!-- 프로그램 PDF: ./assets/program.pdf -->
+          <a class="btn btn-primary program-download" href="./assets/program.pdf" download>
+            프로그램 다운로드 (PDF)
+          </a>
         </div>
 
         <div class="program-block">
@@ -575,17 +582,14 @@
                 <!--
                   [이미지 교체 방법]
                   1) assets 폴더에 floor-plan.png 또는 floor-plan.jpg 파일을 넣으세요.
-                  2) 새로고침하면 자동으로 표시됩니다. (없으면 Coming Soon)
+                  2) 새로고침하면 자동으로 표시·확대 모달이 동작합니다. (없으면 Coming Soon)
+                  ※ 빈 src 이미지 태그는 두지 않고, JS가 파일 확인 후 생성합니다.
                 -->
                 <div class="plan-coming-soon" data-plan-empty>
                   <span class="badge coming-soon">Coming Soon</span>
                   <p>행사장 안내도 이미지가 준비되면 이 곳에 표시됩니다.</p>
                   <p class="file-hint">예상 경로: <code>./assets/floor-plan.png</code> 또는 <code>./assets/floor-plan.jpg</code></p>
                 </div>
-                <button type="button" class="plan-image-btn" data-plan-zoom hidden aria-label="Floor Plan 크게 보기">
-                  <img src="" alt="Floor Plan — 행사장 안내도" data-plan-img />
-                  <span class="plan-zoom-hint">클릭하여 크게 보기</span>
-                </button>
               </div>
             </article>
           </div>
@@ -601,44 +605,26 @@
                 <!--
                   [이미지 교체 방법]
                   1) assets 폴더에 booth-layout.png 또는 booth-layout.jpg 파일을 넣으세요.
-                  2) 새로고침하면 자동으로 표시됩니다. (없으면 Coming Soon)
+                  2) 새로고침하면 자동으로 표시·확대 모달이 동작합니다. (없으면 Coming Soon)
                 -->
                 <div class="plan-coming-soon" data-plan-empty>
                   <span class="badge coming-soon">Coming Soon</span>
                   <p>부스배치도 이미지가 준비되면 이 곳에 표시됩니다.</p>
                   <p class="file-hint">예상 경로: <code>./assets/booth-layout.png</code> 또는 <code>./assets/booth-layout.jpg</code></p>
                 </div>
-                <button type="button" class="plan-image-btn" data-plan-zoom hidden aria-label="Booth Layout 크게 보기">
-                  <img src="" alt="Booth Layout — 부스배치도" data-plan-img />
-                  <span class="plan-zoom-hint">클릭하여 크게 보기</span>
-                </button>
               </div>
             </article>
           </div>
         </div>
-
-        <!-- 두 영역을 카드로도 한눈에 볼 수 있는 요약 (모바일/데스크톱 공통) -->
-        <div class="plan-overview" aria-label="Floor Plan과 Booth Layout 요약">
-          <button type="button" class="plan-overview-card" data-plan-jump="floor">
-            <span class="plan-overview-label">Floor Plan</span>
-            <strong>행사장 안내도</strong>
-            <span class="badge coming-soon" data-plan-status="floor">Coming Soon</span>
-          </button>
-          <button type="button" class="plan-overview-card" data-plan-jump="booth">
-            <span class="plan-overview-label">Booth Layout</span>
-            <strong>부스배치도</strong>
-            <span class="badge coming-soon" data-plan-status="booth">Coming Soon</span>
-          </button>
-        </div>
       </div>
     </section>
 
-    <!-- 도면 확대 모달 -->
+    <!-- 도면 확대 모달 (이미지 준비 후에만 사용) -->
     <div class="plan-modal" id="plan-modal" hidden>
       <div class="plan-modal-backdrop" data-plan-modal-close></div>
       <div class="plan-modal-dialog" role="dialog" aria-modal="true" aria-label="도면 크게 보기">
         <button type="button" class="plan-modal-close" data-plan-modal-close aria-label="닫기">×</button>
-        <img src="" alt="" id="plan-modal-image" />
+        <img alt="" id="plan-modal-image" hidden />
         <a class="plan-modal-open" id="plan-modal-open" href="#" target="_blank" rel="noopener noreferrer">새 창에서 열기</a>
       </div>
     </div>
