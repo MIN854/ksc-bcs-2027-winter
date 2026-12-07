@@ -223,19 +223,32 @@ code {
   background: linear-gradient(180deg, #00141d 0%, #002531 48%, #003442 100%);
 }
 
-/* 물결 그래픽을 히어로 하단으로 이동 */
+/* 물결 그래픽을 히어로 하단으로 이동 + 시인성 강화 */
 .hero-wave {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: -1;
-  height: min(46vh, 420px);
+  height: min(50vh, 460px);
   background:
-    linear-gradient(180deg, rgba(0, 20, 29, 0.92) 0%, rgba(0, 30, 42, 0.15) 28%, rgba(0, 30, 42, 0) 55%),
+    linear-gradient(180deg, rgba(0, 20, 29, 0.78) 0%, rgba(0, 30, 42, 0.08) 22%, transparent 48%),
     url("../assets/hero-bg.jpg") center bottom / cover no-repeat;
+  /* 연한/투명해 보이던 물결을 더 선명하게 */
+  filter: saturate(1.45) contrast(1.18) brightness(1.12);
   pointer-events: none;
   animation: waveDrift 16s ease-in-out infinite alternate;
+}
+
+.hero-wave::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 78%, rgba(0, 210, 230, 0.22), transparent 55%),
+    radial-gradient(ellipse at 22% 70%, rgba(255, 80, 180, 0.16), transparent 42%),
+    radial-gradient(ellipse at 78% 72%, rgba(255, 200, 70, 0.14), transparent 40%);
+  pointer-events: none;
 }
 
 @keyframes waveDrift {
@@ -430,14 +443,16 @@ code {
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.14);
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(143, 214, 234, 0.65);
+  box-shadow: 0 0 0 1px rgba(143, 214, 234, 0.18);
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(143, 214, 234, 0.22);
   color: #fff;
+  border-color: #8fd6ea;
 }
 
 .info .btn-ghost,
