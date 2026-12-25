@@ -7,23 +7,21 @@
 const CONFIG = {
   /**
    * 초록집 PDF 준비 여부
-   * - false : 버튼 유지 + Coming Soon 안내 (현재 편집본 준비 중)
-   * - true  : ./assets/abstract-book.pdf 실제 다운로드 연결
-   *
-   * 확정본을 assets/abstract-book.pdf 로 올린 뒤 true 로 바꾸세요.
+   * - false : 버튼 유지 + Coming Soon 안내
+   * - true  : Google Drive 초록집 링크로 연결
    */
-  ABSTRACT_BOOK_READY: false,
+  ABSTRACT_BOOK_READY: true,
 
-  /** 초록집 파일 경로 (상대 경로 유지) */
-  ABSTRACT_BOOK_PATH: "./assets/abstract-book.pdf",
+  /** 초록집 파일 경로 (Google Drive) */
+  ABSTRACT_BOOK_PATH: "https://drive.google.com/file/d/1gLqyvE1Nykv6qnlYJ5E8oIYWOIqnARAh/view?usp=drive_link",
 
   /**
    * Venue & Floor Plan 이미지 후보 경로
    * - assets 폴더에 파일을 넣으면 자동으로 표시됩니다.
    * - png / jpg 모두 시도합니다.
    */
-  FLOOR_PLAN_CANDIDATES: ["./assets/floor-plan.png", "./assets/floor-plan.jpg"],
-  BOOTH_LAYOUT_CANDIDATES: ["./assets/booth-layout.png", "./assets/booth-layout.jpg"],
+  FLOOR_PLAN_B1_CANDIDATES: ["./assets/floor-plan-b1.jpg", "./assets/floor-plan-b1.png"],
+  FLOOR_PLAN_1F_CANDIDATES: ["./assets/floor-plan-1f.jpg", "./assets/floor-plan-1f.png"],
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -95,34 +93,34 @@ function initActiveNavOnScroll() {
   map.forEach(({ section }) => observer.observe(section));
 }
 
-/* ---------- 초록집 다운로드 / Coming Soon ---------- */
+/* ---------- 초록집 다운로드 ---------- */
 function initAbstractBook() {
   const downloadBtn = document.querySelector("#abstract-download");
-  const comingSoon = document.querySelector("#abstract-coming-soon");
-  if (!downloadBtn || !comingSoon) return;
+  if (!downloadBtn) return;
 
   if (CONFIG.ABSTRACT_BOOK_READY) {
-    // 준비 완료: 실제 PDF 링크로 전환
+    // HTML에 이미 Google Drive 링크가 있으면 속성만 맞춰 둔다
+    if (downloadBtn.tagName === "A") {
+      downloadBtn.href = CONFIG.ABSTRACT_BOOK_PATH;
+      downloadBtn.setAttribute("target", "_blank");
+      downloadBtn.setAttribute("rel", "noopener noreferrer");
+      downloadBtn.removeAttribute("download");
+      downloadBtn.classList.remove("is-coming-soon");
+      return;
+    }
+
     const link = document.createElement("a");
     link.className = "btn btn-primary";
     link.id = "abstract-download";
     link.href = CONFIG.ABSTRACT_BOOK_PATH;
-    link.setAttribute("download", "");
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener noreferrer");
     link.textContent = "초록집 PDF 다운로드";
     downloadBtn.replaceWith(link);
-    comingSoon.hidden = true;
     return;
   }
 
-  // 편집본 준비 중: 버튼은 유지하고 Coming Soon 안내
   downloadBtn.classList.add("is-coming-soon");
-  comingSoon.hidden = false;
-
-  downloadBtn.addEventListener("click", () => {
-    comingSoon.classList.add("is-highlight");
-    comingSoon.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    window.setTimeout(() => comingSoon.classList.remove("is-highlight"), 1800);
-  });
 }
 
 /* ---------- Venue & Floor Plan ---------- */
@@ -133,9 +131,9 @@ function initFloorPlanSection() {
   initPlanTabs(section);
   initPlanModal();
 
-  // Floor Plan / Booth Layout 이미지 자동 탐지
-  setupPlanMedia("floor", CONFIG.FLOOR_PLAN_CANDIDATES, "Floor Plan — 행사장 안내도");
-  setupPlanMedia("booth", CONFIG.BOOTH_LAYOUT_CANDIDATES, "Booth Layout — 부스배치도");
+  // 지하 1층 / 1층 행사장 안내도 자동 탐지
+  setupPlanMedia("b1", CONFIG.FLOOR_PLAN_B1_CANDIDATES, "지하 1층 행사장 안내도 — 베어홀 · 부스 I");
+  setupPlanMedia("1f", CONFIG.FLOOR_PLAN_1F_CANDIDATES, "1층 행사장 안내도 — 출입구 · 부스 II");
 }
 
 function initPlanTabs(section) {
